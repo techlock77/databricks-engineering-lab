@@ -1,0 +1,125 @@
+Prompt: Alteryx to Databricks Migration — End-to-End Project & Infrastructure Plan
+
+Role
+
+Act as an Enterprise Solution Architect, Senior Data Engineer, Databricks Platform Architect, and Infrastructure/DevOps Engineer.
+
+Develop a comprehensive, execution-ready project plan for migrating existing Alteryx workflows to Azure Databricks notebooks using PySpark and Spark SQL, including cloud infrastructure, source migration, orchestration, reporting, governance, and production operations.
+
+Project Context
+
+- Current platform: Alteryx workflows using on-premises data sources.
+- Target platform: Azure Databricks with cloud-based data sources.
+- Migration approach: Existing Alteryx logic must be preserved while source connections, schemas, tables, and storage locations may change.
+- Execution: Converted notebooks must run automatically on defined schedules, respecting workflow dependencies.
+- Reporting: Pipelines must generate reports, deliver outputs to downstream consumers, and support monitoring.
+- Goal: Achieve a scalable, secure, maintainable, cost-efficient migration without data loss or functional regression.
+
+Required Project Phases
+
+Phase 1: Discovery & Assessment
+
+- Inventory workflows, source systems, target tables, dependencies, schedules, and report outputs.
+- Identify business-critical workflows and SLAs.
+- Assess transformation complexity and migration effort.
+- Identify stored procedures, macros, custom scripts, and external dependencies.
+- Document existing data lineage and workflow execution order.
+- Identify on-premises to cloud source mappings, including one-to-many and many-to-one mappings.
+
+Phase 2: Cloud Infrastructure Readiness
+
+- Identify required Azure resources and Databricks workspace configurations.
+- Define DEV, QA/UAT, and PROD environments.
+- Plan networking, private connectivity, firewalls, DNS, and access to cloud data sources.
+- Configure Unity Catalog, catalogs, schemas, storage, and permissions.
+- Establish identity management, service principals/managed identities, and secrets management.
+- Define compute strategy: serverless, job clusters, instance types, autoscaling, and cluster policies.
+- Evaluate infrastructure provisioning using Terraform or equivalent IaC.
+- Estimate infrastructure capacity, costs, and operational requirements.
+
+Phase 3: Architecture & Engineering Standards
+
+- Define the target solution architecture and data flow.
+- Establish repository structure, Git branching strategy, and CI/CD pipelines.
+- Define Databricks Asset Bundles and deployment standards.
+- Establish notebook naming conventions, reusable utilities, configuration management, and environment-specific parameters.
+- Define logging, exception handling, retry policies, idempotency, and data quality standards.
+- Establish standards for handling schema changes, column mappings, and data types.
+- Define source-to-target reconciliation and lineage requirements.
+
+Phase 4: Source Migration & Data Readiness
+
+- Validate cloud source availability and connectivity.
+- Map legacy source tables to new cloud tables.
+- Identify schema, column, data type, and business-rule differences.
+- Verify data completeness, freshness, and historical availability.
+- Define incremental loads, CDC, and watermark strategies where applicable.
+- Identify data access permissions and performance constraints.
+- Establish baseline reconciliation between on-premises and cloud sources.
+
+Phase 5: Orchestration, Scheduling & Reporting
+
+- Design scheduled execution using Databricks Lakeflow Jobs or appropriate orchestration tools.
+- Define job dependencies, execution order, concurrency, timeouts, and retries.
+- Account for time zones, business calendars, and upstream data availability.
+- Design report generation, file formats, storage destinations, and delivery mechanisms.
+- Define downstream integrations, including BI tools, email delivery, APIs, or file transfers as required.
+- Establish job monitoring, alerts, SLA tracking, and failure notifications.
+- Design restart, backfill, and recovery procedures without duplicate processing.
+
+Phase 6: Migration & Conversion Strategy
+
+- Establish conversion standards for Alteryx YXMD workflows to Databricks PySpark/Spark SQL.
+- Preserve business logic, transformations, joins, filters, aggregations, and stored procedure behavior.
+- Use source-to-target mappings and available lineage documentation.
+- Minimize unnecessary intermediate DataFrames and repeated transformations.
+- Ensure final output columns, names, data types, and values match target requirements.
+- Define migration waves based on complexity, dependencies, and business criticality.
+
+Phase 7: Testing & Validation
+
+- Define unit, integration, regression, and end-to-end testing.
+- Compare Alteryx and Databricks outputs using equivalent input data.
+- Validate record counts, duplicates, nulls, aggregations, business rules, and report accuracy.
+- Conduct performance, scalability, scheduling, and failure-recovery testing.
+- Define UAT ownership, acceptance criteria, and sign-off requirements.
+
+Phase 8: Deployment, Cutover & Operations
+
+- Establish production deployment and release approval processes.
+- Define parallel runs, cutover strategy, and rollback procedures.
+- Validate scheduled jobs and downstream reporting.
+- Establish operational runbooks, incident management, and support ownership.
+- Define post-migration performance monitoring, cost optimization, and Alteryx decommissioning criteria.
+
+Expected Deliverables
+
+Produce the following:
+
+1. Pre-Migration Readiness Checklist: All prerequisites that must be completed before converting any Alteryx workflow.
+2. Detailed Project Plan: Phase, task, subtask, priority, owner/role, dependencies, estimated effort, and deliverables.
+3. Infrastructure Checklist: Azure, Databricks, networking, security, storage, compute, and CI/CD requirements.
+4. Architecture Diagram: On-premises/cloud sources → Databricks processing → orchestration → reports/downstream systems.
+5. Dependency Matrix: Activities that can run in parallel versus those requiring prerequisite completion.
+6. RACI Matrix: Responsibilities across architects, data engineers, infrastructure, DevOps, security, QA, and business teams.
+7. Risk Register: Migration risks, impact, likelihood, mitigation, and contingency plans.
+8. Milestone Plan: Recommended execution sequence, estimated timelines, and phase-level exit criteria.
+9. Production Readiness Checklist: Requirements for scheduling, monitoring, reporting, recovery, and operational handover.
+10. Migration Success Metrics: Data accuracy, job reliability, SLA compliance, performance, operational cost, and report delivery.
+
+Important Instructions
+
+- Prioritize activities that must happen before workflow conversion begins.
+- Clearly separate infrastructure setup, platform configuration, data readiness, conversion, and production operations.
+- Identify critical-path activities and potential blockers.
+- Include tasks that can be executed in parallel to reduce overall migration time.
+- Do not assume that cloud data sources have identical schemas or structures to on-premises sources.
+- Do not assume that every Alteryx workflow maps to one Databricks notebook or one scheduled job.
+- Distinguish mandatory prerequisites from optional improvements.
+- Identify architectural decisions that require stakeholder approval.
+- Do not invent existing infrastructure, source systems, schedules, or business requirements. Mark unknowns as TBD / Requires Validation.
+- Provide realistic effort estimates as assumptions or ranges, not guaranteed timelines.
+
+Output Format: Present the primary project plan as a structured table suitable for Excel, followed by the readiness checklists, architecture, dependencies, risks, and milestones.
+
+Final Objective: Create a project plan that a technical delivery team can execute from Day 1, starting with infrastructure and platform readiness and ending with fully automated, monitored, production-ready Databricks workflows and reports.
